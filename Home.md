@@ -4,7 +4,7 @@ Welcome to the cbarroso library documentation. This library provides high-perfor
 
 ## Available Data Structures
 
-### [HashMap](HashMap-API.md)
+### [HashMap](HashMap-API)
 Efficient key-value storage with O(1) average-case lookup.
 
 **Use when you need:**
@@ -20,7 +20,7 @@ Efficient key-value storage with O(1) average-case lookup.
 
 ---
 
-### [SinglyLinkedList](SinglyLinkedList-API.md)
+### [SinglyLinkedList](SinglyLinkedList-API)
 Simple linked list with forward-only traversal.
 
 **Use when you need:**
@@ -37,7 +37,7 @@ Simple linked list with forward-only traversal.
 
 ---
 
-### [DoublyLinkedList](DoublyLinkedList-API.md)
+### [DoublyLinkedList](DoublyLinkedList-API)
 Linked list with bidirectional traversal and individual node deletion.
 
 **Use when you need:**
@@ -54,7 +54,7 @@ Linked list with bidirectional traversal and individual node deletion.
 
 ---
 
-### [Tree](Tree-API.md)
+### [Tree](Tree-API)
 Generic n-ary tree where each node can have multiple children.
 
 **Use when you need:**
@@ -72,7 +72,7 @@ Generic n-ary tree where each node can have multiple children.
 
 ---
 
-### [Stack](Stack-API.md)
+### [Stack](Stack-API)
 Last-In-First-Out (LIFO) data structure for element management.
 
 **Use when you need:**
@@ -90,7 +90,7 @@ Last-In-First-Out (LIFO) data structure for element management.
 
 ---
 
-### [Queue](Queue-API.md)
+### [Queue](Queue-API)
 First-In-First-Out (FIFO) data structure for managing elements in order.
 
 **Use when you need:**
@@ -329,12 +329,12 @@ ctest --output-on-failure
 
 ## API Documentation
 
-- **[HashMap API](HashMap-API.md)** - Complete HashMap documentation
-- **[SinglyLinkedList API](SinglyLinkedList-API.md)** - Complete SinglyLinkedList documentation
-- **[DoublyLinkedList API](DoublyLinkedList-API.md)** - Complete DoublyLinkedList documentation
-- **[Tree API](Tree-API.md)** - Complete Tree documentation
-- **[Stack API](Stack-API.md)** - Complete Stack documentation
-- **[Queue API](Queue-API.md)** - Complete Queue documentation
+- **[HashMap API](HashMap-API)** - Complete HashMap documentation
+- **[SinglyLinkedList API](SinglyLinkedList-API)** - Complete SinglyLinkedList documentation
+- **[DoublyLinkedList API](DoublyLinkedList-API)** - Complete DoublyLinkedList documentation
+- **[Tree API](Tree-API)** - Complete Tree documentation
+- **[Stack API](Stack-API)** - Complete Stack documentation
+- **[Queue API](Queue-API)** - Complete Queue documentation
 
 ---
 
