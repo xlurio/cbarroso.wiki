@@ -125,32 +125,30 @@ if (queue->numberOfNodes == 0) {
 
 ## Destroying a Queue
 
-Currently, there is no dedicated destructor function. To properly clean up a queue:
-
 ```c
-// Dequeue and free all elements
-while (queue->numberOfNodes > 0) {
-    void *value;
-    Queue__dequeue(queue, &value);
-    free(value);
-}
-
-// Free the queue structure
-free(queue);
+void Queue__del(Queue *self);
 ```
+
+### Parameters
+
+- `self` - Pointer to the Queue to destroy
+
+### Returns
+
+- None (void)
 
 ### Example
 
 ```c
-// Clean up queue
-while (queue->numberOfNodes > 0) {
-    void *value;
-    Queue__dequeue(queue, &value);
-    free(value);
-}
-free(queue);
-queue = NULL;
+Queue__del(queue);
 ```
+
+### Behavior
+
+- Dequeues and frees all remaining values in the queue
+- Frees all internal nodes
+- Frees the queue structure itself
+- Safe to call with `NULL` (function checks for NULL pointer)
 
 ## Complete Example
 
@@ -188,7 +186,7 @@ int main(void) {
     }
 
     // Clean up
-    free(queue);
+    Queue__del(queue);
     return 0;
 }
 ```
@@ -211,7 +209,8 @@ Queue__dequeue(queue, &dequeued);
 printf("String: %s\n", (char *)dequeued);
 free(dequeued);
 
-// Clean up remaining elements...
+// Clean up
+Queue__del(queue);
 ```
 
 ### Structs
@@ -237,7 +236,8 @@ Employee *emp = (Employee *)dequeued;
 printf("Employee: %d - %s - $%.2f\n", emp->id, emp->name, emp->salary);
 free(dequeued);
 
-// Clean up remaining elements...
+// Clean up
+Queue__del(queue);
 ```
 
 ### Pointers
@@ -259,6 +259,9 @@ printf("Value: %d\n", **ptr);
 // Free both the dequeued memory and the original data
 free(*ptr);  // Free the allocated integer
 free(dequeued);  // Free the queue node memory
+
+// Clean up
+Queue__del(queue);
 ```
 
 ## Common Use Cases
@@ -288,7 +291,7 @@ while (task_queue->numberOfNodes > 0) {
     free(task_ptr);
 }
 
-free(task_queue);
+Queue__del(task_queue);
 ```
 
 ### Message Buffer
@@ -314,7 +317,7 @@ if (Queue__dequeue(message_queue, &msg_ptr) == 0) {
     free(msg_ptr);
 }
 
-free(message_queue);
+Queue__del(message_queue);
 ```
 
 ## Performance Characteristics
@@ -327,9 +330,9 @@ free(message_queue);
 ## Best Practices
 
 1. **Always check return values** from enqueue and dequeue operations
-2. **Free dequeued values** - the caller is responsible for memory management
+2. **Free dequeued values** - the caller is responsible for freeing values returned by `Queue__dequeue()`
 3. **Check if queue is empty** before dequeuing to avoid errors
-4. **Clean up properly** - dequeue all elements and free the queue when done
+4. **Clean up properly** - use `Queue__del()` when done to free all remaining values and the queue structure
 5. **Use appropriate value sizes** - ensure sizeof() matches the actual data type
 
 ## Memory Management
@@ -337,7 +340,8 @@ free(message_queue);
 - Queue creates deep copies of values during enqueue
 - Dequeued values must be freed by the caller
 - The queue node itself is freed during dequeue
-- When finished, dequeue all elements and free the queue structure
+- When finished, call `Queue__del()` to clean up all remaining values and the queue structure
+- `Queue__del()` is NULL-safe and handles cleanup automatically
 
 ## Thread Safety
 
@@ -349,7 +353,7 @@ This queue implementation is **not thread-safe**. If you need to use it in a mul
 
 ## Limitations
 
-- No built-in destructor function (must manually clean up)
 - Not thread-safe
 - No built-in capacity limits
 - No peek operation (must dequeue to access values)
+- No priority queue functionality (strict FIFO order)
